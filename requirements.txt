@@ -1,0 +1,14 @@
+# Pinned dependencies for DriveGuard AI
+# Compatible with Python 3.11 and 3.12 (Windows & Linux)
+
+numpy==1.26.4
+mediapipe==1.1.0
+opencv-contrib-python>=4.10.0
+scikit-learn>=1.4.2
+joblib>=1.5.0
+huggingface-hub>=0.20.0
+streamlit>=1.50.0
+pandas>=2.1.4
+scipy>=1.15.0
+pyyaml>=6.0.0
+pytest>=9.0.0

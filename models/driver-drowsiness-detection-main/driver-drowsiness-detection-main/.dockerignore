@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.gitignore
+tests/
+Eye_detection.ipynb
+review/
+*.log

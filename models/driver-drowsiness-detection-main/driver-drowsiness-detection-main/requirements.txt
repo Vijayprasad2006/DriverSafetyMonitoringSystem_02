@@ -1,0 +1,9 @@
+# HF Spaces (Gradio SDK, Python 3.10) — only what app_gradio.py needs.
+# For local use with all apps (Streamlit, WebRTC, YOLO), use requirements-local.txt
+
+opencv-python==5.0.0.93
+dlib-bin==20.0.1
+imutils==0.5.4
+numpy>=1.26.0
+scipy>=1.11.0
+gradio>=4.40.0

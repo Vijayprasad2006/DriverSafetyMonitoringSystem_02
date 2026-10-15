@@ -1,0 +1,62 @@
+# DriveGuard AI Configuration Settings
+
+app:
+  title: "DriveGuard AI"
+  version: "1.0.0"
+  log_level: "INFO"
+  dark_theme: true
+
+camera:
+  device_index: 0
+  width: 640
+  height: 480
+  target_fps: 30
+  buffer_size: 1
+
+models:
+  face_landmarker_path: "models/face_landmarker.task"
+  emotion_classifier_path: "models/sklearn_model.joblib"
+  huggingface_repo_id: "Nonovogo/face-emotions2"
+  min_face_detection_confidence: 0.5
+  min_face_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+drowsiness:
+  # Eye Aspect Ratio (EAR) default thresholds
+  ear_threshold: 0.22
+  ear_partial_threshold: 0.26
+  
+  # Temporal thresholds (in seconds)
+  prolonged_closure_seconds: 1.5
+  drowsiness_warning_seconds: 1.0
+  blink_max_seconds: 0.4
+  
+  # Rolling PERCLOS calculation
+  perclos_window_seconds: 30.0
+  perclos_warning_threshold: 0.15
+  perclos_critical_threshold: 0.20
+  
+  # Consecutive recovery frames needed to leave drowsy state
+  recovery_frames: 10
+
+yawning:
+  # Mouth Aspect Ratio (MAR) threshold
+  mar_threshold: 0.65
+  # Sustained duration to distinguish yawn from speaking (seconds)
+  yawn_duration_seconds: 1.8
+  yawn_window_seconds: 60.0
+
+head_pose:
+  nod_pitch_threshold_deg: -18.0
+  nod_duration_seconds: 1.2
+
+emotion:
+  confidence_threshold: 0.40
+  smoothing_window_size: 7
+  display_top_n: 3
+
+alerts:
+  audio_enabled: true
+  cooldown_seconds: 3.0
+  sound_frequency_hz: 1000
+  sound_duration_ms: 600

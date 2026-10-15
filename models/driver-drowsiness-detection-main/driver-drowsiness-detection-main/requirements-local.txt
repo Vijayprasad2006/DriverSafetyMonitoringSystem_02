@@ -1,0 +1,22 @@
+# Full local setup — Python 3.12-3.14 (Windows/macOS/Linux).
+# Includes all apps: Streamlit, WebRTC, YOLO, desktop scripts.
+#
+# Notes:
+#   dlib-bin   -> prebuilt dlib wheels; no CMake needed. Imports as `dlib`.
+#   pygame-ce  -> maintained pygame fork with current wheels. Imports as `pygame`.
+
+streamlit==1.58.0
+opencv-python==5.0.0.93
+dlib-bin==20.0.1
+imutils==0.5.4
+numpy==2.5.0
+scipy==1.18.0
+pygame-ce==2.5.7
+ultralytics==8.4.114
+
+# Browser-camera app (app_webrtc.py)
+streamlit-webrtc==0.76.2
+av==17.1.0
+
+# Gradio app (app_gradio.py)
+gradio>=4.40.0

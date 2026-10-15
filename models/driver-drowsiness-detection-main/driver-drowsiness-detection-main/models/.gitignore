@@ -1,0 +1,3 @@
+# The model files (last.pt, best.pt, shape_predictor.dat) are REQUIRED at
+# runtime and are committed via Git LFS (see ../.gitattributes). Do not ignore
+# them, or the app will fail to load on a fresh clone / deployment.
