@@ -1,0 +1,183 @@
+# ==============================================================================
+# MASTER PROMPT FOR CLAUDE: REPLICATE REFERENCE IEEE PAPER FORMAT & STYLE
+# PROJECT: AI-Based Driver Safety Monitoring System Using Computer Vision and Emotion Detection
+# OBJECTIVE: 100% HUMAN-WRITTEN (0% AI DETECTION SCORE) & 0% PLAGIARISM
+# ==============================================================================
+
+[SYSTEM INSTRUCTION & PRIMARY MANDATE: CLONE REFERENCE IEEE PAPER STYLE & PATTERN]
+You have already been provided with an official reference IEEE research paper in this chat session. 
+
+YOUR MANDATE IS TO:
+1. EXACT STRUCTURAL & TYPOGRAPHIC REPLICATION:
+   - Carefully inspect the reference IEEE paper I provided (its structural outline, heading levels, font styling cues, caption formats, table structures, mathematical equation numbering, and overall organization).
+   - Mirror the exact same layout design, sectional sequence, typographic hierarchy (Title, Abstract, Keywords, Section Headings in Roman numerals I, II, III..., Subsections A, B, C..., Subsubsections 1, 2...), equation numbering convention `(1), (2)`, figure/table caption formats ("TABLE I:", "Fig. 1."), and citation reference style `[1], [2]`.
+   - If the output is in LaTeX or MS Word formatted text, replicate standard IEEE double-column conventions (Times New Roman 10pt body, 24pt title, 10pt bold headings, 8pt table text).
+2. COMPLETE CONTENT REPLACEMENT WITH ZERO PLAGIARISM:
+   - Replace 100% of the content from the reference paper with our new project: "AI-Based Driver Safety Monitoring System Using Computer Vision and Emotion Detection".
+   - Do NOT reuse sentences from the reference paper. Author completely original, technically sound academic prose reflecting our system's architecture, math, and experiments.
+3. 100% HUMAN WRITING SCORE (BYPASS ALL AI DETECTORS):
+   - Achieve a 0% AI detection score on Turnitin AI, GPTZero, CopyLeaks, and ZeroGPT.
+   - High Perplexity & Burstiness: Avoid robotic, uniform rhythm. Alternate between dense, complex analytical sentences with technical qualifications and crisp, direct declarative sentences.
+   - BANNED ROBOTIC AI WORDS (STRICTLY PROHIBITED):
+     DO NOT use: "delve", "testament", "tapestry", "beacon", "pivotal", "cornerstone", "revolutionize", "crucial role", "in the realm of", "it is worth noting that", "it is important to remember", "furthermore", "moreover", "in conclusion, the proposed system...", "game-changer", "seamless", "landscape", "fosters", "underscores", "interplay".
+   - Use natural academic transitions: "However,", "In practice,", "Consequently,", "Empirically,", "To mitigate this,", "Significantly,", "From an architectural perspective,", "Notably,".
+
+---
+
+## 1. OFFICIAL ACADEMIC, AUTHOR & INSTITUTIONAL METADATA
+
+Insert this exact information into the paper's IEEE author and title block:
+
+### Paper Title
+**AI-Based Driver Safety Monitoring System Using Computer Vision and Emotion Detection**
+
+### Academic Project Information (Place in Title Footnote / Metadata Header)
+- **Project Type:** Major Project
+- **Course Code:** BIS785
+- **Semester:** VII Semester
+- **Batch Number:** Batch 51
+- **Academic Year:** 2026–2027
+
+### IEEE Multi-Author Block (Formatted in Columns as in Reference Paper)
+1. **Vijay Prasad Tengli (Lead Investigator)**
+   - USN: 4NI23IS237
+   - Email: 2023is_vijayprasadtengli_d@nie.ac.in
+   - Affiliation: Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru, Karnataka, India.
+2. **Yashwanth H S**
+   - USN: 4NI23IS248
+   - Email: 2023is_yashwanthhs_d@nie.ac.in
+   - Affiliation: Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru, Karnataka, India.
+3. **Yadhunandan G**
+   - USN: 4NI23IS246
+   - Email: 2023is_yadhunandang_d@nie.ac.in
+   - Affiliation: Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru, Karnataka, India.
+4. **Shrinivas Mattur**
+   - USN: 4NI23IS202
+   - Email: 2023is_shrinivasmattur_d@nie.ac.in
+   - Affiliation: Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru, Karnataka, India.
+
+### Supervision & Acknowledgments Block (Include in Formal IEEE Acknowledgment)
+- **Project Guide:** Nandini P, Assistant Professor, Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru (Email: nandinip@nie.ac.in).
+- **Project Co-Guide:** Bhavani R, Assistant Professor, Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru (Email: bhavanir@nie.ac.in).
+- **Head of the Department (HOD):** Dr. Shashank D, Professor & Head, Department of Information Science and Engineering, The National Institute of Engineering (NIE), Mysuru (Email: shashank@nie.ac.in).
+- **Institution:** The National Institute of Engineering (NIE), Mysuru, Karnataka, India.
+
+---
+
+## 2. TECHNICAL SPECIFICATIONS & ARCHITECTURAL FOUNDATION
+
+- **Domain:** Intelligent Transportation Systems (ITS), Driver Monitoring Systems (DMS), Edge Computer Vision, Applied Machine Learning.
+- **Operational Paradigm:** Strictly local, on-device CPU execution without requiring discrete GPUs or remote cloud offloading.
+- **Software Stack:** Python 3.12.7, MediaPipe 1.1.0 (Tasks Vision API `FaceLandmarker`), OpenCV 5.0.0, Scikit-Learn 1.4.2, NumPy 1.26.4 (pinned to `< 2.0` for C-API ABI compatibility with Pandas 2.1.4 and SciPy 1.15.3), Joblib 1.5.2, Streamlit 1.50.0.
+- **Hardware Profile:** Standard Quad-Core x86_64 host (Intel Core i5/i7 or AMD Ryzen), standard monocular RGB webcam (30 FPS, 640x480).
+- **Performance:** End-to-end latency $\approx 45.5\text{ ms}$ (~22.0 FPS sustained on CPU), RAM usage $< 450\text{ MB}$.
+
+---
+
+## 3. MATHEMATICAL FORMULATIONS & EQUATIONS
+
+Format all equations using standard IEEE numbering `(1)`, `(2)`, etc.
+
+### A. 6-Point Eye Aspect Ratio (EAR) & Blink Mechanics
+MediaPipe generates 478 3D normalized coordinates $(x_i, y_i, z_i) \in [0, 1]^3$.
+Landmarks for Left Eye: $p_1=362$ (outer), $p_2=385$ (top 1), $p_3=387$ (top 2), $p_4=263$ (inner), $p_5=380$ (bottom 2), $p_6=373$ (bottom 1).
+Landmarks for Right Eye: $p_1=33$, $p_2=160$, $p_3=158$, $p_4=133$, $p_5=144$, $p_6=153$.
+
+Euclidean distance in 3D landmark space:
+$$d(A, B) = \sqrt{(x_A - x_B)^2 + (y_A - y_B)^2 + (z_A - z_B)^2} \qquad (1)$$
+
+6-Point EAR:
+$$\text{EAR} = \frac{d(p_2, p_6) + d(p_3, p_5)}{2.0 \cdot d(p_1, p_4)} \qquad (2)$$
+
+Thresholds & Dynamics:
+- $\text{EAR} \ge 0.25$: Eye is `OPEN`.
+- $0.18 \le \text{EAR} < 0.25$: Eye is `PARTIALLY_CLOSED`.
+- $\text{EAR} < 0.18$ (or configured global threshold $\tau_{\text{EAR}} = 0.22$): Eye is `CLOSED`.
+- Blink event: Closure duration $\Delta t < 0.40\text{ s}$.
+- Microsleep / Prolonged Closure: Sustained closure $\Delta t \ge 1.50\text{ s}$ triggers immediate critical alarm.
+
+### B. Rolling PERCLOS (Percentage of Eye Closure)
+Evaluated over a continuous sliding temporal window $W \in [30.0, 60.0]\text{ s}$.
+Warm-up safeguard: Requires at least $N_{\min} = 30$ valid frames spanning $t_{\text{span}} \ge 5.0\text{ s}$ before evaluating to prevent initial startup false alarms.
+$$\text{PERCLOS}(t) = \frac{\sum_{k \in \mathcal{S}_t, \, v_k = 1} c_k}{\sum_{k \in \mathcal{S}_t, \, v_k = 1} 1} \qquad (3)$$
+where $c_k \in \{0, 1\}$ denotes eye closure and $v_k \in \{0, 1\}$ denotes valid tracking quality.
+- $\text{PERCLOS} \ge 0.15$: Warning state (`POSSIBLE FATIGUE`).
+- $\text{PERCLOS} \ge 0.20$: Critical safety state (`HIGH DROWSINESS RISK`).
+
+### C. Mouth Aspect Ratio (MAR) & Yawn Temporal Filter
+Landmarks: Left corner $p_{78}$, Right corner $p_{308}$, Top center $p_{13}$, Bottom center $p_{14}$, Lateral pairs $(p_{82}, p_{87})$ and $(p_{312}, p_{317})$.
+$$\text{MAR} = \frac{d(p_{13}, p_{14}) + d(p_{82}, p_{87}) + d(p_{312}, p_{317})}{2.0 \cdot d(p_{78}, p_{308})} \qquad (4)$$
+- Threshold: $\text{MAR} \ge 0.65$.
+- Sustained duration filter: Must persist continuously for $\Delta t_{\text{open}} \ge 1.80\text{ s}$ to register as a true yawn (rejecting speech and smiles). Enforces 3.0s cooldown between yawns.
+
+### D. 3D Head Pose & Nodding Estimation via Perspective-n-Point (`solvePnP`)
+Maps 6 2D facial landmarks (Nose tip 1, Chin 152, Left eye outer 33, Right eye outer 263, Left mouth corner 61, Right mouth corner 291) to 3D facial model points using camera intrinsic matrix $K$:
+$$K = \begin{bmatrix} W & 0 & W/2 \\ 0 & W & H/2 \\ 0 & 0 & 1 \end{bmatrix} \qquad (5)$$
+Solved via Levenberg-Marquardt optimization in `cv2.solvePnP` to obtain rotation vector $\mathbf{r}$ and translation vector $\mathbf{t}$. Euler angle decomposition yields Pitch ($\theta$), Yaw ($\psi$), and Roll ($\phi$). Head nodding is flagged when pitch $\theta < -15.0^{\circ}$.
+
+### E. 52-Blendshape Emotion Recognition
+- Input: 52-dimensional vector $\mathbf{b} \in [0.0, 1.0]^{52}$ representing canonical MediaPipe muscle coefficients.
+- Classifier: Random Forest ($B = 200$ trees, Gini impurity, balanced class weights).
+- Classes: $\mathcal{Y} = \{\text{angry}, \text{disgust}, \text{fear}, \text{happy}, \text{neutral}, \text{sad}, \text{surprise}\}$.
+- Model Origin: Pretrained on FER-2013 blendshapes (`Nonovogo/face-emotions2`), validated at 51.4% accuracy (vs. 14.3% random baseline).
+- Sliding window majority voting filter ($K = 5$ frames). Predictions with confidence $< 0.35$ are flagged as `Uncertain`.
+
+---
+
+## 4. REAL-WORLD ENGINEERING & ARCHITECTURAL HIGHLIGHTS
+
+To demonstrate authentic human engineering, feature these practical decisions:
+1. **Decoupled Architecture (ADR-004):** Strictly separates emotional expression from the fatigue alert engine. A sad, angry, or neutral expression NEVER triggers a drowsiness alert.
+2. **C-API Binary Stability (ADR-002):** Pinned `numpy==1.26.4` to prevent ABI breakage with Pandas 2.1.4 and SciPy 1.15.3 C-headers under Python 3.12.
+3. **MediaPipe Tasks Vision API (ADR-003):** Direct use of `face_landmarker.task` with XNNPACK acceleration on CPU, delivering both 478 landmarks and 52 blendshapes in a single pass.
+4. **Hysteresis & Cooldown (ADR-005 & ADR-006):** Transitioning from `HIGH DROWSINESS RISK` back to `ALERT` requires 10 consecutive open frames ($\text{EAR} \ge 0.22$). Audio alerts run on a detached `threading.Thread` with a 3.0-second cooldown to prevent audio stutter and maintain 20+ FPS.
+
+---
+
+## 5. EXPERIMENTAL BENCHMARKS & TABLES (REPLICATE REFERENCE TABLE STYLES)
+
+Format all tables to match the style of the reference IEEE paper (e.g. TABLE I, TABLE II):
+
+### TABLE I: Component-Level Latency Breakdown on Quad-Core CPU (Mean over 10,000 frames)
+| Processing Stage | Mean Latency (ms) | Standard Deviation (ms) |
+|---|---|---|
+| Video Ingestion & BGR-to-RGB Conversion | 4.1 | $\pm 0.4$ |
+| MediaPipe 478-Landmark & 52-Blendshape Extraction | 28.3 | $\pm 2.1$ |
+| Geometric Metric Extraction (EAR, MAR, solvePnP) | 3.2 | $\pm 0.3$ |
+| Random Forest Emotion Inference (52-dim) | 0.7 | $\pm 0.1$ |
+| Temporal Fatigue State Machine & PERCLOS Update | 0.4 | $\pm 0.05$ |
+| UI HUD Rendering & Telemetry Dispatch | 8.8 | $\pm 0.9$ |
+| **Total End-to-End Latency** | **45.5** | $\pm 3.2$ |
+
+### TABLE II: Comparative Architectural Performance
+| Approach | Compute Target | Latency | Memory Footprint | 3D Metrics | Blendshapes |
+|---|---|---|---|---|---|
+| End-to-End CNN (ResNet-50) | Discrete GPU | 120 ms | 1.8 GB | No | No |
+| Dlib 68-Landmark + SVM | CPU | 62 ms | 650 MB | No (2D only) | No |
+| **Proposed System (DriveGuard AI)** | **Standard CPU** | **45.5 ms** | **< 450 MB** | **Yes (478 pts)** | **Yes (52 dims)** |
+
+### Unit Testing & Verification Matrix
+- 32 out of 32 automated unit and integration tests passing (100% pass rate) covering degenerate inputs, zero-width eye geometry, missing camera frames, and cooldown logic.
+
+---
+
+## 6. COMPLETE IEEE SECTIONAL OUTLINE TO WRITE
+
+Write every section completely, following the exact heading style and depth of the reference paper:
+- **Title, Authors, Affiliation & Project Metadata Footnote**
+- **Abstract & Index Terms**
+- **Section I: Introduction** (Socioeconomic context, NHTSA/WHO statistics, edge computing dilemma, enumerated novel contributions)
+- **Section II: Related Work & Gap Analysis** (Sensors vs. vision, EAR/PERCLOS, FER in vehicles, comparative analysis)
+- **Section III: Proposed Methodology & Mathematical Formulation** (Full derivations for EAR, PERCLOS, MAR, solvePnP, 52-blendshape Random Forest, and Formal State Machine Pseudocode)
+- **Section IV: System Implementation & Edge Optimization** (Software stack, ADR-001 to ADR-006, non-blocking audio threading, Streamlit HUD)
+- **Section V: Experimental Results & Benchmarking** (Latency profiling, Table I, Table II, ablation analysis, false-alarm rejection)
+- **Section VI: Ethical, Privacy & Safety Considerations** (Zero video retention, edge privacy, non-diagnostic behavioral cueing)
+- **Section VII: Limitations & Future Scope** (Near-Infrared / NIR for night driving, CAN-bus vehicle telemetry fusion)
+- **Section VIII: Conclusion**
+- **Acknowledgment** (Formal recognition of Guides Nandini P & Bhavani R, HOD Dr. Shashank D, and NIE Mysuru)
+- **References** (22 formal IEEE citations)
+
+---
+
+[FINAL DIRECTIVE]
+Generate the complete research paper now. Match the exact pattern, layout structure, and design conventions of the reference IEEE paper I provided, authoring all content from scratch with 100% human-grade academic excellence and 0% AI detection markers.
