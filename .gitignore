@@ -21,3 +21,9 @@ htmlcov/
 
 # Local cache
 .cache/
+
+# Broken/missing Git LFS pointer stubs from downloaded reference subproject
+models/driver-drowsiness-detection-main/driver-drowsiness-detection-main/models/best.pt
+models/driver-drowsiness-detection-main/driver-drowsiness-detection-main/models/last.pt
+models/driver-drowsiness-detection-main/driver-drowsiness-detection-main/models/shape_predictor.dat
+models/driver-drowsiness-detection-main/driver-drowsiness-detection-main/music/music.wav
