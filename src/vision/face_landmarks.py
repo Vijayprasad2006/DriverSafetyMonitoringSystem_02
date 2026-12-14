@@ -41,7 +41,10 @@ class FaceLandmarkerWrapper:
 
     def _init_detector(self) -> None:
         """Initializes the MediaPipe FaceLandmarker instance."""
-        base_options = python.BaseOptions(model_asset_path=self.model_path)
+        base_options = python.BaseOptions(
+            model_asset_path=self.model_path,
+            delegate=python.BaseOptions.Delegate.CPU,
+        )
         
         mode = vision.RunningMode.IMAGE
         if self.running_mode_str == "VIDEO":

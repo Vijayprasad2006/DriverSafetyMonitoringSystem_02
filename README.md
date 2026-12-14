@@ -109,6 +109,40 @@ python -m pytest tests/ -v
 streamlit run app.py
 ```
 
+### Docker (portable setup)
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows or macOS, or Docker Engine with the Compose plugin on Linux. From the project root:
+
+```bash
+# Build and start the dashboard
+docker compose up --build
+```
+
+Open <http://localhost:8501>. To run it in the background, use `docker compose up --build -d`; stop it with `docker compose down`.
+
+To build and run the image without Compose:
+
+```bash
+docker build -t driveguard-ai:local .
+docker run --rm -p 8501:8501 driveguard-ai:local
+```
+
+To take a built image to a machine without the source code, export it on the build machine and load it on the target machine:
+
+```bash
+docker save -o driveguard-ai.tar driveguard-ai:local
+# Copy driveguard-ai.tar to the target machine, then:
+docker load -i driveguard-ai.tar
+docker run --rm -p 8501:8501 driveguard-ai:local
+```
+
+The dashboard itself is portable, including the included models. A physical webcam is different: Docker Desktop on Windows and macOS does not reliably expose host webcams to Linux containers. In those environments the app automatically falls back to its synthetic camera feed; enable **Simulate camera test feed** in the sidebar if needed. On Linux, add the following under the `driveguard` service in `docker-compose.yml` to pass through the first webcam:
+
+```yaml
+devices:
+  - /dev/video0:/dev/video0
+```
+
 ---
 
 ## 🧠 Model Integration Report
